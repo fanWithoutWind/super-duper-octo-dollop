@@ -18,28 +18,44 @@ function input(){
     inp.value="";
 }
 
-function startTest(){
 
-    while (1){
-        let changed=1;
-        for (var id=0;id<splitEK.length;id++){
-            let past_correct=document.getElementById("correct-"+String(id));
-            let past_no=document.getElementById("no-"+String(id));
-            let past_jungdap=document.getElementById("jungdap-"+String(id));
-            let past_check=document.getElementById("check-"+String(id));
-            let past_word_input=document.getElementById("word-"+String(id));
-            let past_div=document.getElementById("test-"+String(id));
-            changed*=removeChild(past_correct);
-            changed*=removeChild(past_no);
-            changed*=removeChild(past_jungdap);
-            changed*=removeChild(past_check);
-            changed*=removeChild(past_word_input);
-            changed*=removeChild(past_div);
+
+function max(a,b){
+    if (a>b){
+        return a;
+    }
+    return b;
+}
+
+function startTest(){
+    let isDone=0;
+
+    for (var id=0;;id+=0){
+        let changed=0;
+        let past_correct=document.getElementById("correct-"+String(id));
+        let past_no=document.getElementById("no-"+String(id));
+        let past_jungdap=document.getElementById("jungdap-"+String(id));
+        let past_check=document.getElementById("check-"+String(id));
+        let past_word_input=document.getElementById("word-"+String(id));
+        let past_div=document.getElementById("test-"+String(id));
+
+        changed=max(remove(past_correct), changed);
+        changed=max(remove(past_jungdap), changed);
+        changed=max(remove(past_check), changed);
+        changed=max(remove(past_word_input), changed);
+        changed=max(remove(past_div), changed);
+        if (changed==0){
+            if (isDone==0){
+                break;
+            }
+            isDone=0
+            id++;
         }
-        if (changed==1){
-            break;
+        else{
+            isDone=1;
         }
-    }// 초기화
+    }
+    // 초기화
 
     //splitEK=shuffle(splitEK);
     for (let i=0;i<splitEK.length;i++){
@@ -78,20 +94,22 @@ function shuffle(array) {
     return array;
 }
 
-function removeChild(child){
+function remove(child){
     if (child) {
         console.log(child);
         child.parentNode.removeChild(child); // 부모에서 div 제거
-        return 0;
+        return 1;
     }
-    return 1;
+    return 0;
 }
 
 function check(id){
     let testDiv=document.getElementById("test-"+String(id));
     let changed=1;
+
+
     while (1){
-        changed=1;
+        changed=0;
         let past_correct=document.getElementById("correct-"+String(id));
         let past_no=document.getElementById("no-"+String(id));
         let past_jungdap=document.getElementById("jungdap-"+String(id));
@@ -109,11 +127,12 @@ function check(id){
             changed=1
         }
 
-        if (changed==1){
+        if (changed==0){
             break;
         }
 
     }
+    //옛날 거 없애기
 
     console.log(testDiv);
     let jungdap=document.createElement("div");
